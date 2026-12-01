@@ -42,5 +42,11 @@ int main() {
     printf("Ciphertext in binary: ");
     print_binary64(ciphertext);
 
+    // Giai ma DES
+    uint64_t decrypted = des_decrypt(ciphertext, key);
+    printf("\nDecrypted: %016" PRIX64 "\n", decrypted);
+    printf("Decrypted in binary: ");
+    print_binary64(decrypted);
+
     return 0;
 }
