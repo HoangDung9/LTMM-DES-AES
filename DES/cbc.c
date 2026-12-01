@@ -8,8 +8,9 @@ size_t des_cbc_encrypt(uint8_t input[], size_t length,
     uint64_t previous = IV;
     uint64_t plaintext;
     uint64_t ciphertext;
-    // So byte can dem
+    // Tinh so byte can dem
     size_t padding = 8 - length % 8;
+
     if (length > SIZE_MAX - padding){
         return (size_t)-1; }
     size_t total = length + padding;
@@ -23,10 +24,10 @@ size_t des_cbc_encrypt(uint8_t input[], size_t length,
         plaintext = bytes_to_uint64(block);
         plaintext = plaintext ^ previous;
         ciphertext = des_encrypt(plaintext, key);
+
         uint64_to_bytes(ciphertext, output + i);
         previous = ciphertext;
     }
-
     return total; }
 
 // Ham giai ma CBC
@@ -47,12 +48,10 @@ size_t des_cbc_decrypt(uint8_t input[], size_t length,
     }
     // Kiem tra va loai bo cac byte dem
     uint8_t padding = output[length - 1];
-
     if (padding == 0 || padding > 8){
         return (size_t)-1; }
     for (int i = 0; i < padding; i++){
         if (output[length - 1 - i] != padding){
             return (size_t)-1; }
     }
-
     return length - padding; }
