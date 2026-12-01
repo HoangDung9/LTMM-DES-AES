@@ -27,4 +27,22 @@ uint64_t des_decrypt(uint64_t ciphertext, uint64_t key);
 // Ham chuyen doi du lieu
 uint64_t bytes_to_uint64(uint8_t input[8]);
 void uint64_to_bytes(uint64_t input, uint8_t output[8]);
+
+// Ham ma hoa va giai ma CBC
+size_t des_cbc_encrypt(uint8_t input[], size_t length,
+                       uint64_t key, uint64_t IV,
+                       uint8_t output[]);
+
+size_t des_cbc_decrypt(uint8_t input[], size_t length,
+                       uint64_t key, uint64_t IV,
+                       uint8_t output[]);
+
+// Ham ma hoa va giai ma CTR
+void des_ctr_encrypt(uint8_t input[], size_t length,
+                     uint64_t key, uint64_t counter,
+                     uint8_t output[]);
+
+void des_ctr_decrypt(uint8_t input[], size_t length,
+                     uint64_t key, uint64_t counter,
+                     uint8_t output[]);
 #endif
