@@ -23,4 +23,8 @@ uint64_t round_16(uint64_t input, uint64_t k[16]);
 // Ham ma hoa va giai ma DES
 uint64_t des_encrypt(uint64_t plaintext, uint64_t key);
 uint64_t des_decrypt(uint64_t ciphertext, uint64_t key);
+
+// Ham chuyen doi du lieu
+uint64_t bytes_to_uint64(uint8_t input[8]);
+void uint64_to_bytes(uint64_t input, uint8_t output[8]);
 #endif
