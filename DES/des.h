@@ -37,12 +37,4 @@ size_t des_cbc_decrypt(uint8_t input[], size_t length,
                        uint64_t key, uint64_t IV,
                        uint8_t output[]);
 
-// Ham ma hoa va giai ma CTR
-void des_ctr_encrypt(uint8_t input[], size_t length,
-                     uint64_t key, uint64_t counter,
-                     uint8_t output[]);
-
-void des_ctr_decrypt(uint8_t input[], size_t length,
-                     uint64_t key, uint64_t counter,
-                     uint8_t output[]);
 #endif
