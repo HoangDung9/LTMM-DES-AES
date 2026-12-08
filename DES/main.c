@@ -26,13 +26,6 @@ uint64_t Nhap_IV() {
     scanf("%" SCNx64, &IV);
     return IV; }
 
-// Ham nhap counter
-uint64_t Nhap_counter() {
-    uint64_t counter = 0;
-    printf("Nhap counter (hex): ");
-    scanf("%" SCNx64, &counter);
-    return counter; }
-
 // Ham nhap chuoi text
 size_t Nhap_text(uint8_t text[], size_t capacity){
     size_t length = 0;
@@ -98,14 +91,13 @@ int main() {
     uint8_t text[4096];
     uint8_t CBC_ciphertext[4104];
     uint8_t CBC_decrypted[4104];
-    uint8_t CTR_ciphertext[4096];
-    uint8_t CTR_decrypted[4096];
+   
 
     size_t length;
     size_t CBC_length;
     size_t CBC_decrypted_length;
     uint64_t IV;
-    uint64_t counter;
+   
 
     int c;
     while ((c = getchar()) != '\n' && c != EOF){
@@ -117,7 +109,7 @@ int main() {
         return 1; }
 
     IV = Nhap_IV();
-    counter = Nhap_counter();
+    
 
     printf("Plaintext: ");
     print_text(text, length);
@@ -144,19 +136,6 @@ int main() {
     printf("Decrypted: ");
     print_text(CBC_decrypted, CBC_decrypted_length);
     printf("Decrypted length: %zu byte\n", CBC_decrypted_length);
-
-    // Ma hoa CTR
-    des_ctr_encrypt(text, length, key, counter, CTR_ciphertext);
-    printf("Ciphertext: ");
-    print_hex(CTR_ciphertext, length);
-    printf("Ciphertext length: %zu byte\n", length);
-
-    // Giai ma CTR
-    des_ctr_decrypt(CTR_ciphertext, length, key,
-                    counter, CTR_decrypted);
-    printf("Decrypted: ");
-    print_text(CTR_decrypted, length);
-    printf("Decrypted length: %zu byte\n", length);
 
     return 0;
 }
